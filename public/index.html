@@ -8,6 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#0d0a24">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2218%22%20fill%3D%22%23ff2e93%22/%3E%3Cpath%20d%3D%22M9%2045c8%200%209-17%2018-17s8%2011%2015%2011%208-13%2012-22%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
+<script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5/build/mp4-muxer.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#0d0a24;--panel:#17133a;--line:#2e2862;--muted:#a9a3d1;--pink:#ff2e93;--amber:#ffbd45;--mint:#2bf5c4;--red:#ff6b8a}
@@ -31,6 +32,9 @@ progress{width:100%;height:4px;accent-color:var(--pink);margin-bottom:8px}
 .stats b{display:block;margin-top:4px;color:#fff;font-size:1.3rem}
 input{width:100%;padding:12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:#fff;font:inherit;font-size:1rem}
 .coin{display:block}
+.gain{margin-top:12px;font-size:1.7rem;font-weight:800}
+.path div:nth-child(2){text-align:center}.path div:last-child{text-align:right}
+.track{height:6px;border-radius:3px;background:#ffffff1a;overflow:hidden;margin-bottom:10px}.track i{display:block;height:100%;background:var(--mint)}
 .top{display:flex;align-items:center;gap:10px}
 .top i{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#6d28ff,var(--pink));font-style:normal;font-weight:600}
 .top span{margin-left:auto;padding:4px 10px;border-radius:20px;background:#2bf5c41f;color:var(--mint);font-size:.7rem}
@@ -57,8 +61,8 @@ body{background:radial-gradient(70% 40% at 0 0,#6d28ff55,transparent),radial-gra
 .coin,.stats div,input{background:linear-gradient(160deg,#ffffff12,#ffffff05);border:1px solid #ffffff1a;border-radius:16px}
 .coin{box-shadow:0 8px 24px #0006}
 .stats div:first-child{background:linear-gradient(135deg,#6d28ffaa,#ff2e9366)}
-#market,#watch{overflow-y:auto}
-nav{grid-template-columns:repeat(5,1fr);border:1px solid #ffffff1a;border-radius:18px}
+#market,#watch,#trade{overflow-y:auto}#trades .coin{flex:none}
+nav{grid-template-columns:repeat(6,1fr);border:1px solid #ffffff1a;border-radius:18px}
 nav button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;font-size:.62rem;border-radius:13px}
 nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #guide{overflow-y:auto}
@@ -66,7 +70,7 @@ nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;st
 :root{color-scheme:dark}
 input{-webkit-appearance:none;appearance:none;background-color:var(--panel)!important;color:#fff!important}
 input:-webkit-autofill{-webkit-box-shadow:0 0 0 50px var(--panel) inset;-webkit-text-fill-color:#fff}
-.test{display:block;width:100%;margin-top:12px}
+.test{display:block;width:100%;margin-top:12px}.test[hidden]{display:none}
 .g h3{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-size:1rem;font-weight:600}
 .g h3 i{flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:linear-gradient(135deg,#6d28ff,var(--pink));font-style:normal;font-size:.8rem}
 .g ul{list-style:none;margin:8px 0 0;padding:0}
@@ -83,12 +87,23 @@ input:-webkit-autofill{-webkit-box-shadow:0 0 0 50px var(--panel) inset;-webkit-
 .g .buy .tag{background:#2bf5c41f;color:var(--mint)}.g .sell .tag{background:#ff6b8a1f;color:var(--red)}
 .g .fine{margin:4px 0 12px;text-align:center;font-size:.7rem}
 @media(max-width:480px){.g .duo{grid-template-columns:1fr}}
+#posts{overflow-y:auto}#posts>*{flex:none}
+.post canvas{width:100%;height:auto;display:block;border-radius:12px}
+#posts .fine{margin:4px 0;text-align:center;font-size:.7rem}
+.go.alt{background:#ffffff14;color:#fff;border:1px solid #ffffff26}
+.cap{white-space:pre-line;margin:12px 0 0;font-size:.78rem}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px}
+.tabs button{font:600 .72rem Sora,system-ui,sans-serif;padding:9px 4px;border:1px solid #ffffff26;border-radius:10px;background:none;color:var(--muted)}
+.tabs .on{background:linear-gradient(100deg,#6d28ff,var(--pink));color:#fff;border-color:transparent}
+.post canvas.story{width:68%;margin:0 auto}
+.post canvas[hidden]{display:none}
+.vtabs{grid-template-columns:1fr 1fr;margin:14px 0 8px}#out.v .pl{display:none}#out:not(.v) .vl{display:none}.vc .vid{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.vid canvas.story,.vid video.story{width:68%;margin:10px auto;display:block;border-radius:12px;background:#0d0a24}.vid canvas[hidden],.vid video[hidden],.vid button[hidden]{display:none}.vid .tabs{margin-bottom:8px}
 </style>
 </head>
 <body>
 <main>
 <header><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#6d28ff"/><stop offset=".55" stop-color="#ff2e93"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#g)"/><path d="M9 45c8 0 9-17 18-17s8 11 15 11 8-13 12-22" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="54" cy="17" r="5" fill="#2bf5c4"/></svg><h1>TeQx</h1></header>
-<p>Spot trading Intelligence</p>
+<p>Crypto Trading Intelligence</p>
 <section id="signals">
 <div class="stats"><div>Signals<b id="nSig">0</b></div><div>Coins to scan<b id="nAll">–</b></div><div>Season<b id="season">–</b></div></div>
 <input id="q" type="search" placeholder="Search coin" aria-label="Search coin">
@@ -107,44 +122,22 @@ input:-webkit-autofill{-webkit-box-shadow:0 0 0 50px var(--panel) inset;-webkit-
 <input id="amt" type="number" inputmode="decimal" placeholder="Amount in USDT" aria-label="Amount in USDT">
 <div id="res"></div>
 </section>
-<section id="guide" class="g" hidden>
-<div class="coin"><h3><i>1</i>What Home shows</h3><ul>
-<li>Coins with <b>at least $1M</b> traded in the last 24 hours</li>
-<li>Signals from the <b>last 5 closed daily candles</b></li>
-<li><b>Season</b> shows the overall market mood, Bull or Bear, based on Bitcoin’s trend</li>
-<li>The list refreshes automatically every 15 minutes</li></ul></div>
-<div class="duo">
-<div class="coin buy"><span class="tag">Buy signal</span><h3>Going long</h3><ul>
-<li>Our analysis points to a <b>possible rise</b></li>
-<li>The trend is on your side</li>
-<li>Potential Exit is above the signal price</li></ul></div>
-<div class="coin sell"><span class="tag">Sell signal</span><h3>Going short</h3><ul>
-<li>Our analysis points to a <b>possible fall</b></li>
-<li>The trend is on your side</li>
-<li>Potential Exit is below the signal price</li>
-<li>Needs a margin short</li></ul></div></div>
-<div class="coin"><h3><i>2</i>Reading a signal card</h3><ul>
-<li><b>Price</b> is the live price of the coin</li>
-<li><b>Potential Exit</b> is based on the coin’s average move in the 30 days after past signals. It may not be reached</li>
-<li><b>Active from</b> shows the day the signal appeared and the price on that day</li></ul></div>
-<div class="coin"><h3><i>3</i>Backtest and Calculator</h3><ul>
-<li><b>Backtest</b> shows what happened in the 30 days after each past signal, as far back as about 3 years</li>
-<li><b>Move</b> is the best price reached within 30 days of the signal</li>
-<li><b>Calculator</b> turns your USDT amount into the profit if the Potential Exit is reached, after 0.1% fees on each side</li></ul></div>
-<div class="coin warn"><h3><i>!</i>Trade safely</h3><ul>
-<li>Decide where you will <b>cut a loss</b> before you buy</li>
-<li>Trending is <b>not</b> a buy signal</li>
-<li>Shorts carry <b>borrow interest</b> and <b>liquidation risk</b>, and the calculator does not include interest</li>
-<li>Past signals do not guarantee future results</li></ul></div>
-<div class="coin"><h3>Disclaimer</h3><p>TeQx is an information tool, not financial advice. Signals, backtests and targets do not guarantee profit. Crypto prices are volatile and you can lose your money. Only trade what you can afford to lose. You are responsible for your own decisions.</p></div>
+<section id="trade" hidden><p>If you had traded each signal with 1,000 USDT at 5x leverage</p><div id="trades"><p>No signals yet.</p></div></section>
+<section id="posts" hidden>
+<p id="pnote"></p>
+<div id="feed"></div>
+<p class="fine">TeQx is an information tool and does not provide financial advice. Signals, backtests and targets do not guarantee profit. Crypto prices are volatile and you can lose your money. Only trade what you can afford to lose.</p>
 <p class="fine">© 2026 Decriver Technologies</p>
 </section>
-<nav><button data-t="signals" class="on"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 8-9"/></svg>Home</button><button data-t="market"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-7"/></svg>Trending</button><button data-t="backtest"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6M4 4v4h4M12 8v4l3 2"/></svg>Backtest</button><button data-t="calc"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 7h6M9 12h.01M15 12h.01M9 16h.01M15 16h.01"/></svg>Calculator</button><button data-t="guide"><svg viewBox="0 0 24 24"><path d="M12 6c-2-2-5-2-8-1v13c3-1 6-1 8 1 2-2 5-2 8-1V5c-3-1-6-1-8 1zm0 0v13"/></svg>Guide</button></nav>
+<nav><button data-t="signals" class="on"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 8-9"/></svg>Home</button><button data-t="market"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-7"/></svg>Trending</button><button data-t="backtest"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6M4 4v4h4M12 8v4l3 2"/></svg>Backtest</button><button data-t="trade"><svg viewBox="0 0 24 24"><path d="M4 8h14l-3-4M20 16H6l3 4"/></svg>Trade</button><button data-t="calc"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 7h6M9 12h.01M15 12h.01M9 16h.01M15 16h.01"/></svg>Calculator</button><button data-t="posts"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4M15 9h.01"/></svg>My Posts</button></nav>
 </main>
 <script>
 const $=id=>document.getElementById(id), wait=ms=>new Promise(r=>setTimeout(r,ms));
 const all=s=>document.querySelectorAll(s);
 let hits=[], busy=false;
+// USDT pairs only, skipping stablecoins: anything with USD in its name, plus those listed
+const STABLES=["DAI","FRAX","GHO","U","EURC","EURI","EURT","EURR","EURQ","AEUR","EUR","BRZ"];
+const tradable=s=>{const c=s.slice(0,-4);return s.endsWith("USDT")&&!c.includes("USD")&&!STABLES.includes(c)};
 async function get(path){
   const r=await fetch("https://api.bybit.com/v5/market/"+path);
   if(!r.ok) throw Error("HTTP "+r.status);
@@ -179,13 +172,49 @@ function signal(d,i,dir){
   return dir==="buy" ? m[i-1]<=sig[i-1]&&m[i]>sig[i]&&c[i]>ma[i]
                      : m[i-1]>=sig[i-1]&&m[i]<sig[i]&&c[i]<ma[i];
 }
+// Move in the signal's favour since entry, rounded first so zero never shows as -0.0%
+const gain=h=>+((h.price/h.entry-1)*100*(h.side==="buy"?1:-1)).toFixed(1)||0;
+// How far the price has travelled from entry towards the exit, 0 to 100
+const reached=h=>h.avg?Math.max(0,Math.min(100,(h.price/h.entry-1)*1e4/h.avg)):0;
+const STAKE=1000, LEV=5, TARGET=15*LEV, GAP=5*LEV, ALLOW=2*LEV; // price target 15%, step 5%, allowance 2%, held here as % of the stake, before fees
+// Replays the trade hour by hour. TARGET turns harvest mode on; the stop sits ALLOW below the last GAP level hit and never moves back.
+function trade(h){
+  const buy=h.side==="buy",dir=buy?1:-1;
+  const at=r=>h.entry*(1+dir*r/100/LEV), roi=p=>(p/h.entry-1)*dir*100*LEV;
+  const net=p=>Math.max(-STAKE,estProfit({side:h.side,entry:h.entry,price:p},STAKE*LEV));
+  const liq=at(-100);let best=0,stop=null;
+  for(const [hi,lo] of [...h.path,[h.price,h.price]]){
+    const worst=roi(buy?lo:hi);
+    // the worse price is checked first, as the order inside an hour is unknown
+    if(stop!==null&&worst<=stop) return {liq,exit:at(stop),pnl:net(at(stop))};
+    if(stop===null&&worst<=-100) return {liq,dead:true,pnl:-STAKE};
+    best=Math.max(best,roi(buy?hi:lo));
+    if(best>=TARGET-1e-9) stop=TARGET+Math.floor((best-TARGET+1e-9)/GAP)*GAP-ALLOW;
+  }
+  return {liq,sl:stop===null?null:at(stop),pnl:net(h.price)};
+}
+const usd=n=>(n<0?"-$":"+$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+function drawTrades(){
+  if(!hits.length){$("trades").innerHTML="<p>No signals yet.</p>";return}
+  const list=hits.slice().sort((a,b)=>b.ts-a.ts||b.vol-a.vol).map(h=>({h,...trade(h)})),total=list.reduce((a,t)=>a+t.pnl,0);
+  $("trades").innerHTML=`<div class="coin"><small>Total profit so far · target $${STAKE*LEV*TARGET/LEV/100}, step $${STAKE*GAP/100}, allowance $${STAKE*ALLOW/100}</small><div class="gain" style="color:${col(total)}">${usd(total)}</div><small>${list.length} trade${list.length>1?"s":""} · $${(list.length*STAKE).toLocaleString("en-US")} invested</small></div>`
+  +list.map(({h,liq,dead,exit,sl,pnl})=>`<div class="coin">
+<div class="top"><b>${h.s.slice(0,-4)}/USDT</b><span class="${h.side}">${h.side==="buy"?"Buy signal":"Sell signal"}</span></div>
+<div class="gain" style="color:${col(pnl)}">${usd(pnl)}<small>${dead?"Liquidated":(exit?"Closed · ":sl?"Harvest mode · ":"")+pct(pnl/STAKE*100)}</small></div>
+<dl class="path"><div><dt>Entry</dt><dd>$${fmt(h.entry)}</dd></div><div><dt>${exit?"Sold at":"Current"}</dt><dd>$${fmt(exit||h.price)}</dd></div><div><dt>${exit||sl?"Stop loss":"Liquidation ≈"}</dt><dd style="color:var(${exit||sl?"--amber":"--red"})">$${fmt(exit||sl||liq)}</dd></div></dl>
+<small>Active from ${span(h).split(" – ")[0]} · position $${(STAKE*LEV).toLocaleString("en-US")}</small></div>`).join("")
+  +`<p>Signals still active only. Funding and borrowing costs are not included.</p>`;
+}
 function show(){
+  drawTrades();
   const q=$("q").value.trim().toUpperCase();
-  $("nSig").textContent=hits.length;
+  $("nSig").textContent=hits.length;if(!$("posts").hidden&&hits.length!==shown)drawPosts();
   $("list").innerHTML=hits.filter(h=>h.s.includes(q)).sort((a,b)=>b.ts-a.ts||b.vol-a.vol).map(h=>{const buy=h.side==="buy";return `<div class="coin">
 <div class="top"><i>${h.s.slice(0,1)}</i><b>${h.s.slice(0,-4)}/USDT</b><span class="${h.side}">${buy?"Buy signal":"Sell signal"}</span></div>
-<dl><div><dt>Price</dt><dd>$${fmt(h.price)}</dd></div><div><dt>Potential Exit</dt><dd class="exit">${h.avg===null?"No history":"$"+fmt(h.entry*(1+h.avg/100))}</dd></div><div><dt>24h volume</dt><dd>$${(h.vol/1e6).toFixed(1)}M</dd></div></dl>
-<footer><small>Active from ${new Date(h.ts).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"})} at $${fmt(h.entry)}</small></footer><button class="go test" data-coin="${h.s.slice(0,-4)}">Run backtest</button></div>`}).join("")
+<div class="gain" style="color:${col(gain(h))}">${pct(gain(h))}</div>
+<dl class="path"><div><dt>Entry</dt><dd>$${fmt(h.entry)}</dd></div><div><dt>Current</dt><dd>$${fmt(h.price)}</dd></div><div><dt>Exit</dt><dd class="exit">${h.avg===null?"No history":"$"+fmt(h.entry*(1+h.avg/100))}</dd></div></dl>
+<div class="track"><i style="width:${reached(h)}%"></i></div>
+<footer><small>Active from ${span(h).split(" – ")[0]}</small></footer><button class="go test" data-coin="${h.s.slice(0,-4)}">Run Backtest</button></div>`}).join("")
   ||(busy?"":`<p>${hits.length?"No coin matches your search.":"No fresh signals right now."}</p>`);
 }
 async function scan(){
@@ -196,7 +225,7 @@ async function scan(){
     $("status").textContent="Loading pairs…";
     // every USDT pair with at least $1M 24h volume, busiest first
     const coins=(await get("tickers?category=spot"))
-      .filter(t=>t.symbol.endsWith("USDT")&&+t.turnover24h>=1e6)
+      .filter(t=>tradable(t.symbol)&&+t.turnover24h>=1e6)
       .sort((a,b)=>b.turnover24h-a.turnover24h);
     hits=found;show();
     $("bar").max=coins.length||1;$("nAll").textContent=coins.length;
@@ -210,8 +239,10 @@ async function scan(){
           if(n<199||(up?d.m[n]<=d.sig[n]||price<=d.ma[n]:d.m[n]>=d.sig[n]||price>=d.ma[n])) continue;
           const x=[n,n-1,n-2,n-3,n-4].find(j=>signal(d,j,dir));
           if(x===undefined) continue;
-          const full=await candles(t.symbol,1300);
-          found.push({avg:average(history(full,prep(full)),up),side:dir,s:t.symbol,price,vol:+t.turnover24h,ts:+k[x][0],entry:d.c[x],ma:d.ma[n]});
+          const full=await candles(t.symbol,1300), tr=history(full,prep(full)), lt=tr.find(z=>z.up===up&&!z.open);
+          // hourly candles since the entry (the signal day's close), oldest first, for the stop and liquidation checks
+          const hours=(await get(`kline?category=spot&symbol=${t.symbol}&interval=60&limit=1000&start=${+k[x][0]+864e5}`)).reverse().map(c=>[+c[2],+c[3]]);
+          found.push({path:hours,avg:average(tr,up),days:avgDays(tr,up),last:lt?lt.move:null,side:dir,s:t.symbol,price,vol:+t.turnover24h,ts:+k[x][0],entry:d.c[x],ma:d.ma[n]});
           show();
         }
       }catch(e){failed++}
@@ -246,7 +277,31 @@ function average(trades,up){
   const t=trades.filter(x=>x.up===up&&!x.open);
   return t.length?t.reduce((a,x)=>a+x.move,0)/t.length:null;
 }
+// Average days from signal to best price over completed windows, or null
+function avgDays(trades,up){
+  const t=trades.filter(x=>x.up===up&&!x.open);
+  return t.length?Math.round(t.reduce((a,x)=>a+(x.at-x.i),0)/t.length):null;
+}
+// Signal date to today (for a past signal, to the day of its best price)
+function span(h){
+  const d=t=>new Date(t).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"}).replace(",",""),
+    a=d(h.ts),b=d(h.past?h.endTs-864e5:Date.now());
+  return a===b?a:a+" – "+b;
+}
+// Whole days from the "Active from" date (UTC) to today
+function activeDays(h){
+  const d=t=>Math.floor(t/864e5);
+  return Math.max(0,d(Date.now())-d(h.ts));
+}
+// Profit on a capital amount from the actual move since the entry price (entry → price now): 0.1% fee each side
+const px=n=>n>=1?n.toFixed(2):fmt(n);
+function estProfit(h,a){
+  if(!(h.entry>0)||!(h.price>0)) return null;
+  const r=h.price/h.entry;
+  return h.side==="buy"?a*(r*0.999*0.999-1):a*(1-r-0.001-r*0.001);
+}
 let tested="", run=0;
+const vidCache=new Map();
 async function backtest(auto){
   auto=auto===true;
   const coin=auto?tested:$("bc").value.toUpperCase().replace(/[^A-Z0-9]/g,"").replace(/USDT$/,"");
@@ -273,17 +328,38 @@ async function backtest(auto){
         ["Average move",avg===null?"–":pct(Math.abs(avg)),avg===null?"":green],
         [up?"Rose after the signal":"Fell after the signal",t.filter(x=>x.move!==0).length+" of "+t.length,green]];
     };
+    if(auto&&window.vidBusy) return;
+    const win=trades.filter(t=>!t.open&&t.move!==0),vk=t=>coin+"-"+k[t.i][0]+(t.up?"b":"s"),isV=$("out").classList.contains("v");
     $("out").innerHTML=box(summary(true))+box(summary(false))
-      +trades.map(t=>{const c=green;return box([
+      +`<div class="tabs vtabs"><button data-vt="a" class="${isV?"":"on"}">Past signals</button><button data-vt="v" class="${isV?"on":""}">Videos (${win.length})</button></div>`
+      +`<div class="pl">`+trades.map(t=>{const c=green;return box([
         [(t.up?"▲ Buy signal · ":"▼ Sell signal · ")+day(k[t.i][0]),"$"+fmt(d.c[t.i])],
         [(t.up?"Highest price · ":"Lowest price · ")+(t.at>t.i?day((k[t.at]||live)[0]):t.up?"not higher yet":"not lower yet"),"$"+fmt(t.best),c],
         ["Move"+(t.open?" so far":""),pct(Math.abs(t.move)),c],
         [t.up?"Did it rise?":"Did it fall?",t.move!==0?"Yes":"No",t.move!==0?c:""],
-        [t.up?"Days to highest price":"Days to lowest price",t.at-t.i]])}).join("");
+        [t.up?"Days to highest price":"Days to lowest price",t.at-t.i]])}).join("")+`</div>`
+      +`<div class="vl"><p class="fine">Videos are made from completed past signals that moved in the signal’s direction, buy and sell. ${win.length?"":"This coin has none yet."}</p>`
+      +win.map(t=>`<div class="coin vc" data-vk="${vk(t)}"></div>`).join("")+`</div>`;
+    win.forEach(t=>{
+      const key=vk(t),el=$("out").querySelector(`[data-vk="${key}"]`);if(!el) return;
+      let c=vidCache.get(key);
+      if(!c){
+        const h={s:coin+"USDT",side:t.up?"buy":"sell",entry:d.c[t.i],price:t.best,ts:+k[t.i][0],endTs:+k[t.at][0]+864e5,days:t.at-t.i,past:true,move:Math.abs(t.move)},
+          C=coin,cap=[`✅ ${C}/USDT ${h.side} signal on ${day(h.ts)} moved ${pct(h.move)} in ${h.days} day${h.days>1?"s":""}.`,"Past results do not guarantee future results. Not financial advice.",`#CryptoSignal #${C} #CryptoTrading #TeQx`].join("\n\n");
+        c={head:`<p class="kv"><span>${t.up?"▲ Buy signal · ":"▼ Sell signal · "}${day(h.ts)}</span><b>$${fmt(h.entry)}</b></p><p class="kv"><span>${t.up?"Highest price":"Lowest price"} · ${day(k[t.at][0])}</span><b style="color:var(--mint)">$${fmt(t.best)}</b></p><p class="kv"><span>Move in ${h.days} day${h.days>1?"s":""}</span><b style="color:var(--mint)">${pct(h.move)}</b></p>`,panel:makeVideoPanel(h,true,cap)};
+        vidCache.set(key,c);
+      }
+      el.innerHTML=c.head;el.append(c.panel);
+    });
     if(auto) $("backtest").scrollTop=top;
   }catch(e){if(!auto&&me===run) $("out").textContent=`Couldn’t test ${coin}: ${e.message}`}
 }
 $("run").onclick=$("bc").onchange=()=>backtest();
+$("out").addEventListener("click",e=>{
+  const b=e.target.closest(".vtabs button");if(!b) return;
+  $("out").classList.toggle("v",b.dataset.vt==="v");
+  $("out").querySelectorAll(".vtabs button").forEach(x=>x.classList.toggle("on",x===b));
+});
 let refreshing=false;
 setInterval(async()=>{
   if(refreshing||document.hidden||$("backtest").hidden) return;
@@ -313,22 +389,377 @@ $("amt").oninput=$("cc").oninput=calc;
 async function market(){
   if(document.hidden||$("market").hidden) return;
   try{
-    const top=(await get("tickers?category=spot")).filter(t=>t.symbol.endsWith("USDT")&&+t.lastPrice<1&&+t.turnover24h>=1e6).sort((a,b)=>b.price24hPcnt-a.price24hPcnt).slice(0,20);
+    const top=(await get("tickers?category=spot")).filter(t=>tradable(t.symbol)&&+t.lastPrice<1&&+t.turnover24h>=1e6).sort((a,b)=>b.price24hPcnt-a.price24hPcnt).slice(0,20);
     $("movers").innerHTML=top.map(t=>{const ch=+t.price24hPcnt*100;return `<div class="coin"><p class="kv"><b>${t.symbol.slice(0,-4)}/USDT</b><b>$${fmt(+t.lastPrice)}</b></p><p class="kv"><span style="color:${col(ch)}">${ch>0?"+":""}${ch.toFixed(2)}%</span></p></div>`}).join("");
   }catch(e){$("movers").innerHTML="<p>Couldn’t reach Bybit.</p>"}
+}
+let shown=-1;
+const SAMPLES=[{s:"SOLUSDT",side:"buy",price:142.35,entry:138.2,avg:11.8,days:12,last:9.4,vol:84.2e6,ts:Date.now()-864e5},{s:"DOGEUSDT",side:"sell",price:.1612,entry:.1688,avg:-9.4,days:9,last:-7.6,vol:51.7e6,ts:Date.now()-2*864e5}];
+// Feed post is drawn on a 1200x630 layout at 2x (2400x1260) for a sharper image
+function drawPost(h,c){
+  const W=1200,H=630;c=c||document.createElement("canvas");c.width=W*2;c.height=H*2;
+  const x=c.getContext("2d");x.scale(2,2);
+  const buy=h.side==="buy",tone=buy?"#2bf5c4":"#ff6b8a",F="Sora,system-ui,sans-serif";
+  const rr=(a,b,w,k,r)=>{x.beginPath();x.roundRect(a,b,w,k,r)};
+  const t=(s,a,b,size,w,col,al)=>{x.font=`${w} ${size}px ${F}`;x.fillStyle=col;x.textAlign=al||"left";x.fillText(s,a,b)};
+  const glow=(a,b,r,col)=>{const g=x.createRadialGradient(a,b,0,a,b,r);g.addColorStop(0,col);g.addColorStop(1,"#0000");x.fillStyle=g;x.fillRect(0,0,W,H)};
+  x.fillStyle="#0d0a24";x.fillRect(0,0,W,H);
+  let g;
+  // logo
+  x.save();x.translate(64,48);x.scale(1.25,1.25);
+  x.fillStyle="#ff2e93";rr(0,0,64,64,18);x.fill();
+  x.strokeStyle="#fff";x.lineWidth=5;x.lineCap="round";x.stroke(new Path2D("M9 45c8 0 9-17 18-17s8 11 15 11 8-13 12-22"));
+  x.fillStyle="#2bf5c4";x.beginPath();x.arc(54,17,5,0,7);x.fill();x.restore();
+  t("Robin Chapakazi",164,90,36,800,"#fff");t("Crypto Trading Signals",164,116,18,400,"#a9a3d1");
+  // signal tag
+  rr(W-260,60,196,56,28);x.strokeStyle=tone;x.lineWidth=2;x.stroke();
+  t(buy?"BUY SIGNAL":"SELL SIGNAL",W-162,96,22,800,tone,"center");
+  // pair + average move
+  const pair=h.s.slice(0,-4)+"/USDT",size=Math.min(88,Math.floor(560/(pair.length*.64)));
+  t(pair,64,290,Math.min(64,size),800,"#fff");
+  // move in the signal's favour since entry: up for Buy, down for Sell
+  const mv=+((h.price/h.entry-1)*100*(buy?1:-1)).toFixed(1);
+  const bg=(mv>=0?"+":"")+mv.toFixed(1)+"%";x.font="800 120px "+F;
+  t(bg,60,408,Math.min(120,Math.floor(120*500/x.measureText(bg).width)),800,mv>=0?"#2bf5c4":"#ff6b8a");
+  t("Current Gain so far",64,452,26,400,"#a9a3d1");
+  // numbers panel
+  rr(637,174,498,343,28);x.fillStyle="#1e1a42";x.fill();x.strokeStyle="#2e2862";x.lineWidth=2;x.stroke();
+  const ep=estProfit(h,100);
+  [["Entry price","$"+px(h.entry)],["Price now","$"+px(h.price)],["Estimated Capital","$100"],["Estimated profit",ep===null?"–":(ep>=0?"+":"-")+"$"+Math.abs(ep).toFixed(2),ep===null?"#fff":ep<0?"#ff6b8a":"#2bf5c4"],["Days taken",String(activeDays(h)),"#ffbd45"]].forEach(([a,b,col],i)=>{
+    const y=234+i*60;t(a,674,y,24,400,"#a9a3d1");t(b,1098,y,26,800,col||"#fff","right");
+  });
+  t("Active from "+span(h),64,545,22,600,"#fff");
+  t("Not financial advice. Only trade what you can afford to lose.",64,577,17,400,"#a9a3d1");
+  
+  return c;
+}
+// 1080x1920 Story (and TikTok, tt=true): same design as the feed post, kept inside Facebook's top and bottom safe zones
+function drawStory(h,c,tt){
+  const W=1080,H=1920;c=c||document.createElement("canvas");c.width=W;c.height=H;
+  const x=c.getContext("2d"),buy=h.side==="buy",tone=buy?"#2bf5c4":"#ff6b8a",F="Sora,system-ui,sans-serif";
+  const rr=(a,b,w,k,r)=>{x.beginPath();x.roundRect(a,b,w,k,r)};
+  const t=(s,a,b,size,w,col,al)=>{x.font=`${w} ${size}px ${F}`;x.fillStyle=col;x.textAlign=al||"left";x.fillText(s,a,b)};
+  const glow=(a,b,r,col)=>{const g=x.createRadialGradient(a,b,0,a,b,r);g.addColorStop(0,col);g.addColorStop(1,"#0000");x.fillStyle=g;x.fillRect(0,0,W,H)};
+  x.fillStyle="#0d0a24";x.fillRect(0,0,W,H);
+  let g;
+  // TikTok: shrink the layout into its safe area (clear of the caption below and the buttons at the right)
+  if(tt) x.setTransform(.94,0,0,.94,60-80*.94,200-270*.94);
+  // logo
+  x.save();x.translate(80,270);x.scale(1.375,1.375);
+  x.fillStyle="#ff2e93";rr(0,0,64,64,18);x.fill();
+  x.strokeStyle="#fff";x.lineWidth=5;x.lineCap="round";x.stroke(new Path2D("M9 45c8 0 9-17 18-17s8 11 15 11 8-13 12-22"));
+  x.fillStyle="#2bf5c4";x.beginPath();x.arc(54,17,5,0,7);x.fill();x.restore();
+  t("Robin Chapakazi",190,315,38,800,"#fff");t("Crypto Trading Signals",190,342,20,400,"#a9a3d1");
+  // signal tag, top right like the post
+  rr(804,286,196,56,28);x.strokeStyle=tone;x.lineWidth=2;x.stroke();
+  t(buy?"BUY SIGNAL":"SELL SIGNAL",902,322,23,800,tone,"center");
+  // pair + move since entry
+  const pair=h.s.slice(0,-4)+"/USDT";t(pair,80,535,Math.min(100,Math.floor(920/(pair.length*.64))),800,"#fff");
+  const mv=+((h.price/h.entry-1)*100*(buy?1:-1)).toFixed(1),bg=(mv>=0?"+":"")+mv.toFixed(1)+"%";
+  x.font="800 230px "+F;t(bg,74,810,Math.min(230,Math.floor(230*700/x.measureText(bg).width)),800,mv>=0?"#2bf5c4":"#ff6b8a");
+  t("Current Gain so far",80,890,36,400,"#a9a3d1");
+  // numbers panel
+  rr(80,978,920,565,40);x.fillStyle="#1e1a42";x.fill();x.strokeStyle="#2e2862";x.lineWidth=2;x.stroke();
+  const ep=estProfit(h,100);
+  [["Entry price","$"+px(h.entry)],["Price now","$"+px(h.price)],["Estimated Capital","$100"],["Estimated profit",ep===null?"–":(ep>=0?"+":"-")+"$"+Math.abs(ep).toFixed(2),ep===null?"#fff":ep<0?"#ff6b8a":"#2bf5c4"],["Days taken",String(activeDays(h)),"#ffbd45"]].forEach(([a,b,col],i)=>{
+    const y=1060+i*107;t(a,128,y,38,400,"#a9a3d1");t(b,952,y,40,800,col||"#fff","right");
+  });
+  t("Active from "+span(h),80,1598,32,600,"#fff");
+  t("Not financial advice. Only trade what you can afford to lose.",80,1642,26,400,"#a9a3d1");
+  
+  return c;
+}
+function savePost(c,h,done){
+  const name=`TeQx-${h.s.slice(0,-4)}-${h.side}-${c.dataset.tiktok?"tiktok":c.height>c.width?"story":"feed"}.png`;
+  c.toBlob(b=>{
+    const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;
+    document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1e4);
+    done(new File([b],name,{type:"image/png"}));
+  },"image/png");
+}
+// ===== Video: 20-second animated version of the post (Facebook Story / TikTok), two styles =====
+const makeVideoPanel=(()=>{
+const VD=20,F="Sora,system-ui,sans-serif";
+const f=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a))),cl=v=>Math.max(0,Math.min(1,v));
+const COL={ink:"#0d0a24",panel:"#17133a",line:"#2e2862",muted:"#a9a3d1",pink:"#ff2e93",amber:"#ffbd45",mint:"#2bf5c4",red:"#ff6b8a"};
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+// The design is laid out on a 340 wide grid and scaled into the 1080x1920 story, inside the safe zones
+const DW=340,CY=244,CH=226,K=2.56,OX=(1080-DW*K)/2,OY=270-38*K;
+// Daily gain % in the signal's favour, from the signal day (0) to the best price (last point)
+async function pathFor(h){
+  const buy=h.side==="buy",dir=buy?1:-1,endMs=h.past?h.endTs:Date.now(),N=Math.max(1,h.past?h.days:activeDays(h)),gv=p=>(p/h.entry-1)*dir*100,end=gv(h.price);
+  let g=null;
+  try{
+    const l=await get(`kline?category=spot&symbol=${h.s}&interval=D&start=${h.ts}&end=${endMs}&limit=1000`);
+    const c=l.slice().reverse().map(r=>+r[4]);
+    if(c.length>=2)g=Array.from({length:N+1},(_,i)=>i===0?0:i===N?end:gv(c[Math.min(i,c.length-1)]));
+  }catch(e){}
+  if(!g){
+    // no market data (offline): a smooth path from entry to the end price
+    let sd=0;for(const ch of h.s)sd=(sd*31+ch.charCodeAt(0))%9973;
+    const rnd=()=>(sd=(sd*7919+17)%9973)/9973-.5,amp=Math.max(Math.abs(end),1)*.18;
+    g=Array.from({length:N+1},(_,i)=>{const u=i/N;return i===0?0:i===N?end:end*(u*u*(3-2*u))+rnd()*amp*Math.sin(Math.PI*u)*2});
+  }
+  if(h.past&&end>0)g=g.map(v=>Math.min(v,end)); // a past win never shows a price beyond its best
+  return {g,N,end};
+}
+function scene(h,P,fm,style){
+  const buy=h.side==="buy",mv=+((h.price/h.entry-1)*100*(buy?1:-1)).toFixed(1),ep=estProfit(h,100);
+  const g=P.g,N=P.N,pad=24,HEAD=270,top=52,bot=172,sp=Math.max(44,(HEAD-pad)/N);
+  const lo=Math.min(0,...g),hi=Math.max(0,...g),rg=Math.max(hi-lo,5),mn=lo-rg*.1,mx=hi+rg*.1;
+  const X=i=>pad+i*sp,Y=a=>bot-(a-mn)/(mx-mn)*(bot-top);
+  const pts=g.map((a,i)=>[X(i),Y(a)]),segs=[];
+  for(let i=0;i<N;i++){
+    const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
+    segs.push([p1,[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6],[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6],p2]);
+  }
+  const Wd=X(N)+(DW-HEAD);
+  const m={N,pad,HEAD,top,bot,sp,mn,mx,X,Y,pts,segs,W:Wd,maxPan:Math.max(0,Wd-DW),Y0:Y(0)};
+  return {h,P,m,style,B:60/115,vd:36*60/115,tt:fm==="tiktok",buy,mv,ep,days:N,past:!!h.past,pair:h.s.slice(0,-4)+"/USDT",since:"Active from "+span(h)};
+}
+function draw(x,t,S){
+  const {h,m}=S,W=1080,H=1920,dir=S.buy?1:-1;
+  const rr=(a,b,w,k,r)=>{x.beginPath();x.roundRect(a,b,w,k,r)};
+  const tx=(s,a,b,size,w,c,al)=>{x.font=`${w} ${size}px ${F}`;x.fillStyle=c;x.textAlign=al||"left";x.fillText(s,a,b)};
+  const bz=(s,u,k)=>{const q=1-u;return q*q*q*s[0][k]+3*q*q*u*s[1][k]+3*q*u*u*s[2][k]+u*u*u*s[3][k]};
+  const at=hx=>{const i=Math.max(0,Math.min(m.N-1,Math.floor((hx-m.pad)/m.sp))),s=m.segs[i];let a=0,b=1;for(let k=0;k<22;k++){const c=(a+b)/2;if(bz(s,c,0)<hx)a=c;else b=c}return bz(s,(a+b)/2,1)};
+  const trace=()=>{x.moveTo(m.pts[0][0],m.pts[0][1]);for(const s of m.segs)x.bezierCurveTo(s[1][0],s[1][1],s[2][0],s[2][1],s[3][0],s[3][1])};
+  x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.setLineDash([]);x.lineCap="round";x.lineJoin="round";
+  x.fillStyle=COL.ink;x.fillRect(0,0,W,H);
+  x.globalAlpha=.06;x.fillStyle=COL.pink;x.beginPath();x.arc(900,400,380,0,7);x.fill();
+  x.globalAlpha=.08;x.fillStyle="#6d28ff";x.beginPath();x.arc(150,1500,420,0,7);x.fill();x.globalAlpha=1;
+  if(S.tt)x.setTransform(.94,0,0,.94,60-80*.94,200-270*.94);
+  x.translate(OX,OY);x.scale(K,K);
+  // timed in beats: the intro, then the curve draws from beat 4 to beat 32 and holds; the gain pulses on every beat
+  const B=S.B,bt=t/B,p=cl((bt-4)/28),pulse=bt>=4&&bt<32?1+.05*Math.exp(-(bt%1)*6):1;
+  const hx=m.pad+p*(m.X(m.N)-m.pad),hy=at(hx),pan=Math.max(0,Math.min(m.maxPan,hx-m.HEAD));
+  const gv=p>=1?S.P.end:m.mn+(m.bot-hy)/(m.bot-m.top)*(m.mx-m.mn),pos=gv>=0,col=pos?COL.mint:COL.red;
+  const ep=p>=1?S.ep:estProfit({side:h.side,entry:h.entry,price:h.entry*(1+dir*gv/100)},100);
+  const epTxt=ep===null?"–":(ep>=0?"+":"-")+"$"+Math.abs(ep).toFixed(2),epCol=ep===null?"#fff":ep<0?COL.red:COL.mint;
+  // header
+  rr(16,38,30,30,9);x.fillStyle=COL.pink;x.fill();
+  x.save();x.translate(16,38);x.scale(30/64,30/64);x.strokeStyle="#fff";x.lineWidth=5;x.stroke(new Path2D("M9 45c8 0 9-17 18-17s8 11 15 11 8-13 12-22"));
+  x.fillStyle=COL.mint;x.beginPath();x.arc(54,17,5,0,7);x.fill();x.restore();
+  tx("Robin Chapakazi",54,50,14,600,"#fff");tx("Crypto Trading Signals",54,64,11,400,COL.muted);
+  const pt=S.buy?"Buy signal":"Sell signal",pc=S.buy?COL.mint:COL.red;x.font=`600 11px ${F}`;const pw=x.measureText(pt).width+20;
+  rr(DW-16-pw,42,pw,22,11);x.strokeStyle=pc;x.lineWidth=1;x.stroke();tx(pt,DW-16-pw/2,57,11,600,pc,"center");
+  x.fillStyle=COL.line;x.fillRect(16,90,DW-32,1);
+  // pair and live gain
+  tx(S.pair,16,146,Math.min(26,Math.floor(300/(S.pair.length*.64))),600,"#fff");
+  const gt=(pos?"+":"-")+Math.abs(gv).toFixed(1)+"%",fin=(S.mv>=0?"+":"")+S.mv.toFixed(1)+"%";
+  x.font=`800 56px ${F}`;const gsz=Math.min(56,Math.floor(56*300/Math.max(x.measureText(gt).width,x.measureText(fin).width)));
+  x.save();x.translate(16,206);x.scale(pulse,pulse);tx(gt,0,0,gsz,800,col);x.restore();
+  tx(S.past?"Gain after the signal":"Current Gain so far",16,228,12,400,COL.muted);
+  // chart: clipped to its box, panned to follow the head
+  x.save();x.beginPath();x.rect(0,CY,DW,CH);x.clip();x.translate(0,CY);x.translate(-pan,0);
+  for(let i=0;i<=m.N;i++){
+    const X=m.X(i),d=new Date(h.ts+i*864e5);
+    x.fillStyle=COL.line;x.fillRect(X-.75,m.bot+4,1.5,4);
+    tx(String(d.getUTCDate()),X,m.bot+24,12,600,X<=hx+1?COL.amber:COL.muted,"center");
+    if(i===0||d.getUTCDate()===1)tx(MON[d.getUTCMonth()],X,m.bot+43,11,400,COL.muted,"center");
+  }
+  x.save();x.beginPath();x.rect(0,0,p>=1?m.W:hx+3,CH);x.clip();
+  const last=m.pts[m.N],first=m.pts[0];
+  for(const [y0,y1,c] of [[0,m.Y0,COL.mint],[m.Y0,CH,COL.red]]){
+    x.save();x.beginPath();x.rect(0,y0,m.W,y1-y0);x.clip();
+    x.beginPath();trace();x.lineTo(last[0],m.Y0);x.lineTo(first[0],m.Y0);x.closePath();x.globalAlpha=.28;x.fillStyle=c;x.fill();x.globalAlpha=1;
+    x.beginPath();trace();x.strokeStyle=c;x.lineWidth=3.5;x.stroke();x.restore();
+  }
+  x.restore();
+  // entry flag and exit flag
+  const flag=(X,Y,y,label,fill,stroke,tc,right,al)=>{
+    if(al<=0)return;x.save();x.globalAlpha=al;x.font=`600 12px ${F}`;const w=x.measureText(label).width+26;
+    x.strokeStyle=stroke;x.lineWidth=1.5;x.beginPath();x.moveTo(X,y+24);x.lineTo(X,Y);x.stroke();
+    const L=right?X-w+8:X-8;rr(L,y,w,24,12);x.fillStyle=fill;x.fill();x.lineWidth=1.2;x.stroke();tx(label,L+w/2,y+16,12,600,tc,"center");x.restore();
+  };
+  const ea=f(t,B,B+.4);
+  flag(first[0],first[1],Math.max(2,first[1]-52),"Entry $"+px(h.entry),"#2a2108",COL.amber,COL.amber,false,ea);
+  flag(last[0],last[1],Math.max(2,last[1]-46),"Exit $"+px(h.price),COL.mint,COL.mint,"#04342C",true,cl((p-.94)/.06));
+  // head dot, pulsing on the beat
+  if(ea>0){
+    const ph=bt%1;x.globalAlpha=ea*.4*(1-ph);x.fillStyle=col;x.beginPath();x.arc(hx,hy,9+6*ph,0,7);x.fill();x.globalAlpha=ea;
+    x.beginPath();x.arc(hx,hy,6.5,0,7);x.fillStyle=COL.ink;x.fill();x.strokeStyle=col;x.lineWidth=3.5;x.stroke();x.globalAlpha=1;
+  }
+  x.restore();
+  // stat boxes
+  const bw=(DW-32-16)/3,by=474,dyTxt=String(Math.round(S.days*p));
+  [["Invested","$100","#fff",COL.line],["Profit",epTxt,epCol,ep!==null&&ep<0?"rgba(255,107,138,.33)":"rgba(43,245,196,.33)"],["Days",dyTxt,COL.amber,COL.line]].forEach((b,i)=>{
+    const X=16+i*(bw+8);rr(X,by,bw,48,12);x.fillStyle=COL.panel;x.fill();x.strokeStyle=b[3];x.lineWidth=1;x.stroke();
+    tx(b[0],X+10,by+17,11,400,COL.muted);tx(b[1],X+10,by+38,15,600,b[2]);
+  });
+  // fixed footer
+  tx(S.since,16,546,12,600,"#fff");tx("Not financial advice.",16,566,11,400,COL.muted);tx("Trade only what you can afford to lose.",16,580,11,400,COL.muted);
+  // progress bar along the top (TikTok only; Facebook shows its own)
+  x.setTransform(1,0,0,1,0,0);
+  if(S.tt){x.fillStyle="#ff2e93";x.fillRect(0,0,W*t/S.vd,14)}
+}
+const MIMES=["video/mp4;codecs=avc1.42E01E","video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"];
+// plays the animation on the canvas in real time, and records it when asked (silent video)
+function run(cv,S,o){
+  cv.width=1080;cv.height=1920;const x=cv.getContext("2d");
+  let mr=null,mime="";const chunks=[];
+  draw(x,0,S);
+  // Preferred: encode frames offline into a real H.264 MP4 (correct duration, 30 fps), which TikTok reads as a video
+  const encode=async()=>{
+    if(!(o.record&&window.VideoEncoder&&window.VideoFrame&&window.Mp4Muxer)) return null;
+    const cfg={codec:"avc1.640028",width:1080,height:1920,bitrate:6e6,framerate:30};
+    try{if(!(await VideoEncoder.isConfigSupported(cfg)).supported) return null}catch(e){return null}
+    let err=null;
+    const muxer=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:"avc",width:1080,height:1920,frameRate:30},fastStart:"in-memory",firstTimestampBehavior:"offset"});
+    const enc=new VideoEncoder({output:(c,m)=>muxer.addVideoChunk(c,m),error:e=>{err=e}});
+    enc.configure(cfg);
+    const n=Math.round(S.vd*30);
+    for(let i=0;i<=n;i++){
+      if(err) throw err;
+      draw(x,Math.min(i/30,S.vd),S);
+      const fr=new VideoFrame(cv,{timestamp:Math.round(i*1e6/30),duration:Math.round(1e6/30)});
+      enc.encode(fr,{keyFrame:i%30===0});fr.close();
+      while(enc.encodeQueueSize>6) await wait(4);
+      if(i%15===0){if(o.onProgress)o.onProgress(i/n);await wait(0)}
+    }
+    await enc.flush();enc.close();if(err) throw err;
+    muxer.finalize();
+    return {blob:new Blob([muxer.target.buffer],{type:"video/mp4"}),mime:"video/mp4"};
+  };
+  return encode().catch(()=>null).then(done=>done||new Promise(res=>{
+    if(o.record){
+      const stm=cv.captureStream(30);
+      mime=MIMES.find(m=>MediaRecorder.isTypeSupported(m))||"";
+      mr=new MediaRecorder(stm,mime?{mimeType:mime,videoBitsPerSecond:6e6}:{videoBitsPerSecond:6e6});
+      mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+      mr.onstop=()=>res({blob:new Blob(chunks,{type:mime||"video/webm"}),mime});
+      mr.start(500);
+    }
+    const t0=performance.now();
+    const step=now=>{
+      const t=Math.max(0,(now-t0)/1000);draw(x,Math.min(t,S.vd),S);
+      if(t<S.vd)requestAnimationFrame(step);
+      else if(mr)mr.stop();else res(null);
+    };
+    requestAnimationFrame(step);
+  }));
+}
+function panel(h,live,cap){
+  const box=document.createElement("div"),stt={fmt:"story",style:2,bpm:115,busy:false,url:null};
+  box.className="vid";
+  const mk=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
+  const tabs=(items,get_,set_)=>{
+    const d=mk("div","tabs");d.style.gridTemplateColumns="1fr 1fr";
+    items.forEach(([v,n])=>{const b=mk("button","",n);b.onclick=()=>{set_(v);[...d.children].forEach(c=>c.classList.toggle("on",c===b))};if(v===get_())b.classList.add("on");d.append(b)});
+    return d;
+  };
+  const head=mk("p","",h.s.slice(0,-4)+"/USDT "+(h.side==="buy"?"buy":"sell")+" video · about 20 seconds, no sound"),
+    t1=tabs([["story","Facebook Story"],["tiktok","TikTok"]],()=>stt.fmt,v=>stt.fmt=v),
+    t2=tabs([[115,"Afro house 115"],[112,"Amapiano 112"],[104,"Afrobeats 104"]],()=>stt.bpm,v=>{stt.bpm=v;bi.value=v}),
+    bl=mk("label","cap","Song BPM "),bi=mk("input",""),
+    go=mk("button","go test",live?"Create video":"Preview video"),
+    note=mk("p","cap","Keep this screen open while the video is made. It is saved as an MP4 you can upload to TikTok as a normal video."),
+    cv=mk("canvas","story"),vid=mk("video","story"),dl=mk("button","go alt test","Download video"),sh=mk("button","go test","Share video");
+  vid.controls=true;vid.playsInline=true;cv.hidden=vid.hidden=dl.hidden=sh.hidden=true;
+  go.onclick=async()=>{
+    if(stt.busy)return;stt.busy=true;window.vidBusy=true;go.disabled=true;dl.hidden=sh.hidden=true;vid.hidden=true;
+    const rec=live&&!!window.MediaRecorder;
+    go.textContent="Preparing…";
+    try{await Promise.all(["400","600","800"].map(w=>document.fonts.load(w+" 20px Sora")))}catch(e){}
+    try{
+      const snap={...h},S=scene(snap,await pathFor(snap),stt.fmt,stt.style);
+      S.B=60/stt.bpm;S.vd=36*S.B;
+      cv.hidden=false;go.textContent=rec?"Making video… keep this screen open":"Playing preview…";
+      const prog=v=>{if(rec)go.textContent="Making video… "+Math.round(v*100)+"%"};
+      cv.scrollIntoView({block:"center",behavior:"smooth"});
+      const out=await run(cv,S,{record:rec,onProgress:prog});
+      if(out){
+        if(stt.url)URL.revokeObjectURL(stt.url);
+        stt.url=URL.createObjectURL(out.blob);vid.src=stt.url;cv.hidden=true;vid.hidden=false;dl.hidden=false;
+        const ext=out.mime.startsWith("video/mp4")?"mp4":"webm";
+        stt.file=new File([out.blob],`TeQx-${h.s.slice(0,-4)}-${h.side}-${stt.fmt}-video.${ext}`,{type:out.blob.type});
+        sh.hidden=!(navigator.canShare&&navigator.canShare({files:[stt.file]}));
+      }
+      go.textContent=live?"Create video":"Preview video";
+      if(live&&!rec)note.textContent="This browser can’t record video. Try Chrome, Edge or Safari.";
+    }catch(e){go.textContent="Couldn’t make the video. Try again";}
+    stt.busy=false;window.vidBusy=false;go.disabled=false;
+  };
+  dl.onclick=()=>{clip(cap);const a=document.createElement("a");a.href=stt.url;a.download=stt.file.name;document.body.append(a);a.click();a.remove();dl.textContent="Downloaded · caption copied";setTimeout(()=>dl.textContent="Download video",2000)};
+  sh.onclick=()=>{clip(cap);navigator.share({files:[stt.file],text:cap}).catch(()=>{})};
+  t2.style.gridTemplateColumns="1fr 1fr 1fr";
+  bi.type="number";bi.min=80;bi.max=140;bi.value=stt.bpm;bl.append(bi);
+  bi.oninput=()=>{const v=+bi.value;if(v>=80&&v<=140){stt.bpm=v;[...t2.children].forEach(c=>c.classList.toggle("on",+c.textContent.match(/\d+/)[0]===v))}};
+  box.append(head,t1,t2,bl,go,note,cv,vid,dl,sh);
+  return box;
+}
+panel.draw=draw;panel.scene=scene;panel.pathFor=pathFor;panel.run=run;panel.VD=VD;
+return panel;
+})();
+
+const files=new Map(), frozen=new Map(), key=(h,f)=>h.s+h.side+h.ts+(f||"feed");
+let cards=[];
+function paint(k){k.shot=frozen.get(key(k.h,k.fmt))||{...k.h};(k.fmt==="feed"?drawPost:(a,b)=>drawStory(a,b,k.fmt==="tiktok"))(k.shot,k.cv[k.fmt])}
+// the shown image repaints with the latest price until it has been downloaded
+function refreshPosts(){if(!$("posts").hidden&&hits.length)cards.forEach(k=>{if(!frozen.has(key(k.h,k.fmt)))paint(k)})}
+// Caption: the signal line and the hashtags
+function caption(h){
+  const C=h.s.slice(0,-4),buy=h.side==="buy";
+  return [`📊 ${C}/USDT is indicating a ${buy?"buy":"sell"} signal.`,
+    `#CryptoSignal #${C} #CryptoTrading #TeQx`].join("\n\n");
+}
+async function clip(t){
+  try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.append(a);a.select();document.execCommand("copy");a.remove()}
+}
+async function copyText(t,b){
+  await clip(t);
+  b.textContent="Caption copied ✓";setTimeout(()=>b.textContent="Copy caption",2000);
+}
+async function drawPosts(){
+  if($("posts").hidden||window.vidBusy) return;
+  shown=hits.length;
+  try{await Promise.all(["400","600","800"].map(w=>document.fonts.load(w+" 20px Sora")))}catch(e){}
+  const live=hits.length>0, list=live?hits.slice().sort((a,b)=>b.ts-a.ts||b.vol-a.vol):SAMPLES;
+  $("pnote").textContent=live?"Pick Feed, Story or TikTok above each image. Images keep updating live, and you can download as many times as you like. Download saves the image and copies the caption, then Share appears.":"No live signals yet. These are sample posts; real ones appear here as signals are found.";
+  cards=list.map(h=>{
+    const d=document.createElement("div");d.className="coin post";
+    const k={h,d,fmt:"feed",cv:{feed:document.createElement("canvas"),story:document.createElement("canvas"),tiktok:document.createElement("canvas")}};
+    k.cv.story.className="story";k.cv.tiktok.className="story";k.cv.tiktok.dataset.tiktok="1";
+    const tabs=document.createElement("div"),b=document.createElement("button"),cb=document.createElement("button"),p=document.createElement("p"),cap=caption(h),sb=document.createElement("button");
+    sb.className="go test";sb.textContent="Share";
+    const canShare=()=>{const f=files.get(key(h,k.fmt));return !!(f&&navigator.canShare&&navigator.canShare({files:[f]}))};
+    sb.onclick=()=>{clip(cap);navigator.share({files:[files.get(key(h,k.fmt))],text:cap}).catch(()=>{})};
+    tabs.className="tabs";
+    const label=()=>live?"Download":"Sample preview";
+    const pick=f=>{k.fmt=f;k.cv.feed.hidden=f!=="feed";k.cv.story.hidden=f!=="story";k.cv.tiktok.hidden=f!=="tiktok";paint(k);b.textContent=label();sb.hidden=!canShare();[...tabs.children].forEach(t=>t.classList.toggle("on",t.dataset.f===f))};
+    [["feed","Feed 2400×1260"],["story","Story 1080×1920"],["tiktok","TikTok 1080×1920"]].forEach(([f,n])=>{const t=document.createElement("button");t.textContent=n;t.dataset.f=f;t.onclick=()=>pick(f);tabs.append(t)});
+    b.className="go test";
+    if(live) b.onclick=()=>{const f=k.fmt;clip(cap);savePost(k.cv[f],h,file=>{files.set(key(h,f),file);sb.hidden=!canShare();b.textContent="Downloaded · caption copied";setTimeout(()=>b.textContent=label(),2000)})};
+    else b.disabled=true;
+    const ab=document.createElement("button");ab.className="go alt test";ab.textContent="Download all 3";
+    if(live) ab.onclick=async()=>{
+      clip(cap);ab.disabled=true;const snap={...k.h},wait=ms=>new Promise(r=>setTimeout(r,ms));
+      for(const f of ["feed","story","tiktok"]){
+        (f==="feed"?drawPost:(a,c)=>drawStory(a,c,f==="tiktok"))(snap,k.cv[f]);
+        await new Promise(r=>savePost(k.cv[f],h,file=>{files.set(key(h,f),file);r()}));
+        await wait(400);
+      }
+      sb.hidden=!canShare();ab.disabled=false;ab.textContent="Downloaded all · caption copied";setTimeout(()=>ab.textContent="Download all 3",2000);
+    };
+    else ab.disabled=true;
+    p.className="cap";p.textContent=cap;cb.className="go alt test";cb.textContent="Copy caption";cb.onclick=()=>copyText(cap,cb);
+    d.append(tabs,k.cv.feed,k.cv.story,k.cv.tiktok,b,ab,sb,cb,p);pick("feed");return k;
+  });
+  $("feed").replaceChildren(...cards.map(k=>k.d));
 }
 all("nav button").forEach(b=>b.onclick=()=>{
   all("nav button").forEach(x=>x.classList.toggle("on",x===b));
   all("main>section").forEach(x=>x.hidden=x.id!==b.dataset.t);
-  market();
+  market();drawPosts();
 });
 setInterval(market,5000);
 setInterval(async()=>{
   if(!hits.length||document.hidden) return;
   try{
     const last=new Map((await get("tickers?category=spot")).map(t=>[t.symbol,+t.lastPrice]));
-    hits.forEach(h=>h.price=last.get(h.s)||h.price);
-    const top=$("list").scrollTop;show();$("list").scrollTop=top;
+    hits.forEach(h=>{h.price=last.get(h.s)||h.price;h.path.push([h.price,h.price])});
+    const top=$("list").scrollTop;show();$("list").scrollTop=top;refreshPosts();
     calc();
   }catch(e){}
 },5000);
@@ -339,7 +770,7 @@ async function season(){
     $("season").textContent=bull?"Bull":"Bear";$("season").style.color=bull?"var(--mint)":"var(--red)";
   }catch(e){}
 }
-get("tickers?category=spot").then(l=>$("pairs").innerHTML=l.filter(t=>t.symbol.endsWith("USDT")).map(t=>`<option value="${t.symbol.slice(0,-4)}">`).join("")).catch(()=>{});
+get("tickers?category=spot").then(l=>$("pairs").innerHTML=l.filter(t=>tradable(t.symbol)).map(t=>`<option value="${t.symbol.slice(0,-4)}">`).join("")).catch(()=>{});
 scan();season();setInterval(season,15*60*1000);
 </script>
 </body>
